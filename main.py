@@ -1,4 +1,5 @@
 import math
+import calendar
 from datetime import date, timedelta
 
 
@@ -88,10 +89,9 @@ def price_fixed_coupon_bond(
     current = maturity_date
     while current > valuation_date:
         coupon_dates.append(current)
-        try:
-            current = current.replace(year=current.year - 1)
-        except ValueError:
-            current = current.replace(year=current.year - 1, day=28)
+        prev_year = current.year - 1
+        last_day = calendar.monthrange(prev_year, maturity_date.month)[1]
+        current = date(prev_year, maturity_date.month, min(maturity_date.day, last_day))
 
     coupon_dates.sort()
 
@@ -128,6 +128,7 @@ def price_fixed_coupon_bond(
 
     return {
         "bond_price": round(total_pv, 4),
+        "bond_price_exact": total_pv,
         "cash_flows": cash_flows,
         "num_coupons": len(coupon_dates),
         "annual_coupon": round(coupon_payment, 4),
@@ -144,39 +145,39 @@ def sensitivity_analysis(
 
     base_price = price_fixed_coupon_bond(
         maturity_date, valuation_date, coupon_rate, discount_curve, face_value
-    )["bond_price"]
+    )["bond_price_exact"]
 
     sensitivities = {}
 
     price_mat = price_fixed_coupon_bond(
         maturity_date + timedelta(days=1), valuation_date, coupon_rate,
         discount_curve, face_value
-    )["bond_price"]
+    )["bond_price_exact"]
     sensitivities["maturity_date (+1 day)"] = price_mat - base_price
 
     price_val = price_fixed_coupon_bond(
         maturity_date, valuation_date + timedelta(days=1), coupon_rate,
         discount_curve, face_value
-    )["bond_price"]
+    )["bond_price_exact"]
     sensitivities["valuation_date (+1 day)"] = price_val - base_price
 
     price_cpn = price_fixed_coupon_bond(
         maturity_date, valuation_date, coupon_rate + 0.0001,
         discount_curve, face_value
-    )["bond_price"]
+    )["bond_price_exact"]
     sensitivities["coupon_rate (+1 bp)"] = price_cpn - base_price
 
     shifted_curve = [(t, r + 0.0001) for t, r in discount_curve]
     price_curve = price_fixed_coupon_bond(
         maturity_date, valuation_date, coupon_rate,
         shifted_curve, face_value
-    )["bond_price"]
+    )["bond_price_exact"]
     sensitivities["discount_curve (+1 bp parallel)"] = price_curve - base_price
 
     price_fv = price_fixed_coupon_bond(
         maturity_date, valuation_date, coupon_rate,
         discount_curve, face_value + 1.0
-    )["bond_price"]
+    )["bond_price_exact"]
     sensitivities["face_value (+1 USD)"] = price_fv - base_price
 
     return {"base_price": base_price, "sensitivities": sensitivities}
