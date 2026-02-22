@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixed Coupon Bond Pricer — MSCI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-row">
+            <img src="https://ik.imagekit.io/saintbelikin/image-removebg-preview.png" alt="FJROD" class="logo-img">
+            <div>
+                <h1>Fixed Coupon Bond Pricer</h1>
+                <p class="subtitle">Continuous compounding &middot; ACT/365 &middot; Linear interpolation &middot; Annual coupon</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="grid">
+
+        <div class="left-col">
+            <div class="card">
+                <h2>Parameters</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="maturityDate">Maturity Date</label>
+                        <input type="date" id="maturityDate" value="2022-12-31">
+                    </div>
+                    <div class="field">
+                        <label for="valuationDate">Valuation Date</label>
+                        <input type="date" id="valuationDate" value="2016-10-04">
+                    </div>
+                    <div class="field">
+                        <label for="couponRate">Coupon Rate (%)</label>
+                        <input type="number" id="couponRate" value="5" step="0.01">
+                    </div>
+                    <div class="field">
+                        <label for="faceValue">Face Value (USD)</label>
+                        <input type="number" id="faceValue" value="250000" step="1000">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Discount Curve</h2>
+                <div class="curve-header">
+                    <span>Term (yrs)</span>
+                    <span>Rate (%)</span>
+                    <span></span>
+                </div>
+                <div id="curveRows">
+                    <div class="curve-row"><input type="number" value="0.25" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="1.20" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                    <div class="curve-row"><input type="number" value="0.50" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="1.18" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                    <div class="curve-row"><input type="number" value="1.00" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="1.19" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                    <div class="curve-row"><input type="number" value="2.00" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="1.75" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                    <div class="curve-row"><input type="number" value="3.00" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="2.32" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                    <div class="curve-row"><input type="number" value="4.00" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="2.82" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                    <div class="curve-row"><input type="number" value="5.00" step="0.25" class="curve-term" oninput="updateChart()"><input type="number" value="3.33" step="0.01" class="curve-rate" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+                </div>
+                <button class="btn-add" onclick="addRow()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add Point
+                </button>
+                <div class="chart-container">
+                    <canvas id="curveChart"></canvas>
+                </div>
+            </div>
+
+            <button class="btn-calculate" onclick="calculate()">
+                Calculate Bond Price
+            </button>
+        </div>
+
+        <div class="right-col">
+            <div id="placeholder" class="card placeholder-card">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#003A8F" stroke-width="1.5" opacity="0.3"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <p>Configure parameters and click <strong>Calculate</strong></p>
+            </div>
+
+            <div id="error" class="card error-box hidden"></div>
+
+            <div id="results" class="hidden">
+                <div class="card price-card">
+                    <div class="price-row">
+                        <div>
+                            <span class="price-label">Bond Price</span>
+                            <span class="price-value" id="bondPrice"></span>
+                        </div>
+                        <div class="price-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Annual Coupon</span>
+                                <span class="meta-value" id="annualCoupon"></span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Coupons</span>
+                                <span class="meta-value" id="numCoupons"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Cash Flow Schedule</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th class="r">Amount</th>
+                                    <th class="r">T (yrs)</th>
+                                    <th class="r">Rate</th>
+                                    <th class="r">DF</th>
+                                    <th class="r">Present Value</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cashFlowBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Sensitivity Analysis</h2>
+                    <p class="card-desc">Price change per unit increase in each parameter</p>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th class="r">Delta (USD)</th>
+                                    <th class="r">Delta (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sensitivityBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function parseDate(str) {
+    const [y, m, d] = str.split("-").map(Number);
+    return new Date(y, m - 1, d);
+}
+
+function daysBetween(d1, d2) {
+    return Math.round((d2 - d1) / 86400000);
+}
+
+function fmtDate(d) {
+    return `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`;
+}
+
+function fmtUSD(n) {
+    return "$" + n.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function priceBond(matDate, valDate, cpnRate, curve, fv) {
+    if (matDate <= valDate) throw "Maturity date must be after valuation date.";
+    if (cpnRate < 0) throw "Coupon rate cannot be negative.";
+    if (cpnRate > 1) throw "Coupon rate too high. Use decimal (e.g. 0.05 for 5%).";
+    if (fv <= 0) throw "Face value must be positive.";
+    if (curve.length === 0) throw "Discount curve cannot be empty.";
+
+    curve.sort((a, b) => a[0] - b[0]);
+
+    function interp(t) {
+        if (t <= curve[0][0]) return curve[0][1];
+        if (t >= curve[curve.length-1][0]) return curve[curve.length-1][1];
+        for (let j = 0; j < curve.length-1; j++) {
+            const [t1,r1] = curve[j], [t2,r2] = curve[j+1];
+            if (t >= t1 && t <= t2) return r1 + (t-t1)/(t2-t1)*(r2-r1);
+        }
+        return curve[curve.length-1][1];
+    }
+
+    let dates = [];
+    let cur = new Date(matDate);
+    while (cur > valDate) {
+        dates.push(new Date(cur));
+        let py = cur.getFullYear()-1, m = cur.getMonth(), d = cur.getDate();
+        let a = new Date(py, m, d);
+        if (a.getMonth() !== m) a = new Date(py, m, 28);
+        cur = a;
+    }
+    dates.sort((a,b) => a-b);
+    if (!dates.length) throw "No coupon dates between valuation and maturity.";
+
+    const cpn = cpnRate * fv;
+    const cfs = [];
+    let total = 0;
+    const mt = matDate.getTime();
+
+    for (const d of dates) {
+        const t = daysBetween(valDate, d) / 365.0;
+        const r = interp(t);
+        const amt = cpn + (d.getTime() === mt ? fv : 0);
+        const df = Math.exp(-r * t);
+        const pv = amt * df;
+        cfs.push({date:d, amount:amt, t, r, df, pv});
+        total += pv;
+    }
+
+    return { bondPrice: Math.round(total*10000)/10000, cashFlows: cfs, numCoupons: dates.length, annualCoupon: cpn };
+}
+
+function sensAnalysis(matDate, valDate, cpnRate, curve, fv) {
+    const base = priceBond(matDate, valDate, cpnRate, curve, fv).bondPrice;
+    const s = {};
+
+    const m1 = new Date(matDate); m1.setDate(m1.getDate()+1);
+    s["Maturity date (+1 day)"] = priceBond(m1, valDate, cpnRate, curve.map(c=>[...c]), fv).bondPrice - base;
+
+    const v1 = new Date(valDate); v1.setDate(v1.getDate()+1);
+    s["Valuation date (+1 day)"] = priceBond(matDate, v1, cpnRate, curve.map(c=>[...c]), fv).bondPrice - base;
+
+    s["Coupon rate (+1 bp)"] = priceBond(matDate, valDate, cpnRate+0.0001, curve.map(c=>[...c]), fv).bondPrice - base;
+    s["Discount curve (+1 bp)"] = priceBond(matDate, valDate, cpnRate, curve.map(([t,r])=>[t,r+0.0001]), fv).bondPrice - base;
+    s["Face value (+1 USD)"] = priceBond(matDate, valDate, cpnRate, curve.map(c=>[...c]), fv+1).bondPrice - base;
+
+    return {base, sensitivities: s};
+}
+
+let chartInstance = null;
+
+function readCurveFromInputs() {
+    const curve = [];
+    document.querySelectorAll(".curve-row").forEach(row => {
+        const t = parseFloat(row.querySelector(".curve-term").value);
+        const r = parseFloat(row.querySelector(".curve-rate").value);
+        if (!isNaN(t) && !isNaN(r)) curve.push([t, r]);
+    });
+    return curve.sort((a, b) => a[0] - b[0]);
+}
+
+function renderChart(curve) {
+    const ctx = document.getElementById("curveChart").getContext("2d");
+    if (chartInstance) chartInstance.destroy();
+
+    if (curve.length === 0) return;
+
+    chartInstance = new Chart(ctx, {
+        type: "scatter",
+        data: {
+            datasets: [{
+                data: curve.map(([t, r]) => ({x: t, y: r})),
+                pointRadius: 6,
+                pointHoverRadius: 6,
+                pointBackgroundColor: "#003A8F",
+                pointBorderColor: "#2C6FD6",
+                pointBorderWidth: 2,
+                showLine: true,
+                borderColor: "rgba(0,58,143,0.3)",
+                borderWidth: 1,
+                borderDash: [4, 4],
+                tension: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            events: [],
+            plugins: { legend: { display: false }, tooltip: { enabled: false } },
+            scales: {
+                x: {
+                    title: { display: true, text: "Term (years)", color: "#4A4A4A", font: { size: 10, family: "IBM Plex Sans" } },
+                    grid: { color: "rgba(0,0,0,0.06)" },
+                    ticks: { color: "#4A4A4A", font: { size: 9, family: "IBM Plex Mono" } },
+                    border: { color: "#dde1e8" }
+                },
+                y: {
+                    title: { display: true, text: "Rate (%)", color: "#4A4A4A", font: { size: 10, family: "IBM Plex Sans" } },
+                    grid: { color: "rgba(0,0,0,0.06)" },
+                    ticks: { color: "#4A4A4A", font: { size: 9, family: "IBM Plex Mono" }, callback: v => v.toFixed(2) + "%" },
+                    border: { color: "#dde1e8" }
+                }
+            }
+        }
+    });
+}
+
+function updateChart() {
+    renderChart(readCurveFromInputs());
+}
+
+function getInputs() {
+    const matDate = parseDate(document.getElementById("maturityDate").value);
+    const valDate = parseDate(document.getElementById("valuationDate").value);
+    const cpnRate = parseFloat(document.getElementById("couponRate").value) / 100;
+    const fv = parseFloat(document.getElementById("faceValue").value);
+    const curve = readCurveFromInputs().map(([t, r]) => [t, r / 100]);
+    return {matDate, valDate, cpnRate, curve, fv};
+}
+
+function calculate() {
+    const err = document.getElementById("error");
+    const res = document.getElementById("results");
+    const ph = document.getElementById("placeholder");
+
+    err.classList.add("hidden");
+    res.classList.add("hidden");
+    ph.classList.add("hidden");
+
+    try {
+        const {matDate, valDate, cpnRate, curve, fv} = getInputs();
+        const result = priceBond(matDate, valDate, cpnRate, curve.map(c=>[...c]), fv);
+
+        document.getElementById("bondPrice").textContent = fmtUSD(result.bondPrice);
+        document.getElementById("annualCoupon").textContent = fmtUSD(result.annualCoupon);
+        document.getElementById("numCoupons").textContent = result.numCoupons;
+
+        const cfBody = document.getElementById("cashFlowBody");
+        cfBody.innerHTML = "";
+        for (const cf of result.cashFlows) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td class="mono">${fmtDate(cf.date)}</td>
+                <td class="r mono">${fmtUSD(cf.amount)}</td>
+                <td class="r mono">${cf.t.toFixed(6)}</td>
+                <td class="r mono">${(cf.r*100).toFixed(4)}%</td>
+                <td class="r mono">${cf.df.toFixed(6)}</td>
+                <td class="r mono">${fmtUSD(cf.pv)}</td>`;
+            cfBody.appendChild(tr);
+        }
+
+        const sa = sensAnalysis(matDate, valDate, cpnRate, curve.map(c=>[...c]), fv);
+        const saBody = document.getElementById("sensitivityBody");
+        saBody.innerHTML = "";
+        for (const [p, d] of Object.entries(sa.sensitivities)) {
+            const pct = (d / sa.base) * 100;
+            const cls = d >= 0 ? "pos" : "neg";
+            const sign = d >= 0 ? "+" : "";
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td>${p}</td>
+                <td class="r mono ${cls}">${sign}${d.toFixed(4)}</td>
+                <td class="r mono ${cls}">${sign}${pct.toFixed(4)}%</td>`;
+            saBody.appendChild(tr);
+        }
+
+        res.classList.remove("hidden");
+    } catch (e) {
+        err.textContent = typeof e === "string" ? e : e.message;
+        err.classList.remove("hidden");
+    }
+}
+
+function addRow() {
+    const c = document.getElementById("curveRows");
+    const div = document.createElement("div");
+    div.className = "curve-row";
+    div.innerHTML = `<input type="number" value="" step="0.25" class="curve-term" placeholder="Term" oninput="updateChart()"><input type="number" value="" step="0.01" class="curve-rate" placeholder="Rate %" oninput="updateChart()"><button class="btn-icon" onclick="removeRow(this)" aria-label="Remove row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>`;
+    c.appendChild(div);
+}
+
+function removeRow(btn) {
+    if (document.querySelectorAll(".curve-row").length > 1) {
+        btn.parentElement.remove();
+        updateChart();
+    }
+}
+
+updateChart();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #F2F4F7;
+    color: #4A4A4A;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.container { max-width: 1280px; margin: 0 auto; }
+
+header { margin-bottom: 1.5rem; }
+
+.header-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-img {
+    height: 85px;
+}
+
+h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #001A5B;
+    margin-bottom: 0.15rem;
+}
+
+.subtitle {
+    color: #8a919c;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+}
+
+h2 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #003A8F;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.75rem;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.left-col { display: flex; flex-direction: column; gap: 1rem; }
+.right-col { display: flex; flex-direction: column; gap: 1rem; }
+
+.card {
+    background: #FFFFFF;
+    border: 1px solid #dde1e8;
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.card-desc {
+    font-size: 0.75rem;
+    color: #8a919c;
+    margin: -0.4rem 0 0.75rem;
+}
+
+.field { display: flex; flex-direction: column; gap: 0.25rem; }
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+label {
+    font-size: 0.7rem;
+    color: #8a919c;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+input[type="date"],
+input[type="number"] {
+    background: #F2F4F7;
+    border: 1px solid #dde1e8;
+    border-radius: 6px;
+    padding: 0.5rem 0.6rem;
+    color: #001A5B;
+    font-size: 0.82rem;
+    font-family: "IBM Plex Mono", monospace;
+    width: 100%;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #003A8F;
+    box-shadow: 0 0 0 2px rgba(0,58,143,0.1);
+}
+
+.curve-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 30px;
+    gap: 0.4rem;
+    font-size: 0.65rem;
+    color: #8a919c;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0 0 0.3rem;
+}
+
+.curve-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 30px;
+    gap: 0.4rem;
+    margin-bottom: 0.3rem;
+}
+
+.curve-row input { padding: 0.38rem 0.5rem; font-size: 0.78rem; }
+
+.btn-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 1px solid #dde1e8;
+    border-radius: 6px;
+    color: #8a919c;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-icon:hover { border-color: #c0392b; color: #c0392b; }
+
+.btn-add {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background: none;
+    border: 1px dashed #dde1e8;
+    border-radius: 6px;
+    color: #8a919c;
+    padding: 0.4rem;
+    width: 100%;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-family: inherit;
+    margin-top: 0.2rem;
+    transition: all 0.2s;
+}
+
+.btn-add:hover { border-color: #003A8F; color: #003A8F; }
+
+.chart-container {
+    height: 180px;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #eef0f4;
+}
+
+.btn-calculate {
+    background: #003A8F;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    padding: 0.75rem;
+    width: 100%;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background 0.2s;
+}
+
+.btn-calculate:hover { background: #001A5B; }
+.btn-calculate:active { background: #001040; }
+
+.price-card {
+    background: linear-gradient(135deg, #001A5B 0%, #003A8F 100%);
+    border-color: #003A8F;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.price-label {
+    display: block;
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.15rem;
+}
+
+.price-value {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.price-meta { display: flex; gap: 1.5rem; }
+
+.meta-item { text-align: right; }
+
+.meta-label {
+    display: block;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.meta-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    font-family: "IBM Plex Mono", monospace;
+}
+
+.table-wrapper { overflow-x: auto; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+}
+
+th {
+    text-align: left;
+    padding: 0.55rem 0.6rem;
+    color: #8a919c;
+    font-weight: 600;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #eef0f4;
+}
+
+td {
+    padding: 0.45rem 0.6rem;
+    border-bottom: 1px solid #eef0f4;
+    color: #4A4A4A;
+}
+
+tr:hover td { background: #f8f9fb; }
+
+.r { text-align: right; }
+.mono { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; }
+
+.pos { color: #16a34a; }
+.neg { color: #dc2626; }
+
+#results { display: flex; flex-direction: column; gap: 1rem; }
+
+.hidden { display: none !important; }
+
+.error-box {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+    font-size: 0.85rem;
+}
+
+.placeholder-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 300px;
+    color: #8a919c;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+    .price-row { flex-direction: column; align-items: flex-start; }
+    .price-meta { flex-direction: row; gap: 1.5rem; }
+    .meta-item { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
